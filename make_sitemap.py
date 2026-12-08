@@ -1,3 +1,14 @@
+"""
+Creates sitemap.xml from the HTML files of a website.
+
+- every .html file next to this script  -> normal entry
+- every .html file in /videos (and its subfolders) -> entry with video data
+
+The video data is read from the page itself: first from the VideoObject
+JSON-LD block, then from the <video> tag, <title> and meta description.
+
+Needs Python 3.9+, no extra packages. Run: python make_sitemap.py
+"""
 
 import json
 import re
@@ -99,6 +110,10 @@ def page_url(path, page, warnings):
 
     if page.canonical:
         canonical = urljoin(url, page.canonical)
+        if re.search(r"\.(mp4|m4v|webm|mov|ogv|mkv)$", urlsplit(canonical).path.lower()):
+            warnings.append(f"{path.relative_to(ROOT)}: canonical zeigt auf die "
+                            "Videodatei statt auf die Seite, wurde ignoriert")
+            return url
         if urlsplit(canonical).netloc.lower() == urlsplit(BASE_URL).netloc.lower():
             return canonical
         warnings.append(f"{path.relative_to(ROOT)}: canonical zeigt auf eine "
@@ -144,6 +159,19 @@ def to_seconds(duration):
     return total if 1 <= total <= 28800 else None  # range allowed by Google
 
 
+def same_page(a, b):
+    """True if both addresses lead to the same page."""
+    def norm(u):
+        parts = urlsplit(u)
+        path = re.sub(r"(/index)?(\.html?)?/?$", "", parts.path.lower())
+        return parts.netloc.lower().removeprefix("www."), path, parts.query
+    return norm(a) == norm(b)
+
+
+def is_html_page(u):
+    return urlsplit(u).path.lower().endswith((".html", ".htm", "/"))
+
+
 def video_data(path, page, url, warnings):
     """Returns the video tags as a list, or None if something is missing."""
     name = path.relative_to(ROOT)
@@ -157,8 +185,27 @@ def video_data(path, page, url, warnings):
             break
 
     thumb = first(obj.get("thumbnailUrl")) or page.poster
-    content = first(obj.get("contentUrl")) or page.video_src
+
+    # The video file must be a real file, never the watch page itself
+    content = ""
+    for label, value in (("contentUrl", first(obj.get("contentUrl"))),
+                         ("<video>/<source> src", page.video_src)):
+        if not value:
+            continue
+        full = urljoin(url, value)
+        if same_page(full, url) or is_html_page(full):
+            warnings.append(f"{name}: {label} zeigt auf eine Seite statt auf "
+                            f"die Videodatei ({full}), wurde ignoriert")
+            continue
+        content = full
+        break
+
     player = first(obj.get("embedUrl"))
+    if player and same_page(urljoin(url, player), url):
+        warnings.append(f"{name}: embedUrl zeigt auf die Seite selbst, wurde "
+                        "ignoriert (Zeile im JSON-LD bitte löschen)")
+        player = ""
+
     title = first(obj.get("name")) or page.title
     description = first(obj.get("description")) or page.description
 
@@ -177,7 +224,7 @@ def video_data(path, page, url, warnings):
         ("description", description[:2048]),
     ]
     if content:
-        tags.append(("content_loc", urljoin(url, content)))
+        tags.append(("content_loc", content))
     if player:
         tags.append(("player_loc", urljoin(url, player)))
     seconds = to_seconds(first(obj.get("duration")))

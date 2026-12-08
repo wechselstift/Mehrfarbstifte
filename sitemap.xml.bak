@@ -124,7 +124,7 @@
     <loc>https://vierfarbkuli.de/wechseln.html</loc>
   </url>
   <url>
-    <loc>https://vierfarbkuli.de/videos/fend-fabrik-volles-video.mp4</loc>
+    <loc>https://vierfarbkuli.de/videos/fend-video-volle-l%C3%A4nge.html</loc>
     <video:video>
       <video:thumbnail_loc>https://vierfarbkuli.de/videos/fend-video-thumbnail.png</video:thumbnail_loc>
       <video:title>Gebrüder Fend Mehrfarbstift-Herstellung</video:title>
@@ -135,7 +135,7 @@
     </video:video>
   </url>
   <url>
-    <loc>https://vierfarbkuli.de/videos/fend-fabrik-1955-zusammenschnitt.mp4</loc>
+    <loc>https://vierfarbkuli.de/videos/fend-vierfarbenkugelschreiber-fabrik-1955.html</loc>
     <video:video>
       <video:thumbnail_loc>https://vierfarbkuli.de/videos/fend-video-thumbnail.png</video:thumbnail_loc>
       <video:title>Fend Fabrik 1955 Pforzheim</video:title>
@@ -146,9 +146,9 @@
     </video:video>
   </url>
   <url>
-    <loc>https://vierfarbkuli.de/videos/grimsmo-saga-mechanism-explained.mp4</loc>
+    <loc>https://vierfarbkuli.de/videos/grimsmo-saga-mechanism-explained.html</loc>
     <video:video>
-      <video:thumbnail_loc>https://vierfarbkuli.de/videos/grimsmo-sage-thumbnail.png</video:thumbnail_loc>
+      <video:thumbnail_loc>https://vierfarbkuli.de/videos/grimsmo-saga-thumbnail.png</video:thumbnail_loc>
       <video:title>Grimsmo Saga Machined Pen Mechanism Explanation</video:title>
       <video:description>Grimsmo Saga Machined Pen Mechanism Explanation</video:description>
       <video:content_loc>https://vierfarbkuli.de/videos/grimsmo-saga-mechanism-explained.mp4</video:content_loc>
