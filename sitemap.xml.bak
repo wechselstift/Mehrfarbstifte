@@ -134,4 +134,15 @@
       <video:publication_date>2026-12-01T08:00:00+01:00</video:publication_date>
     </video:video>
   </url>
+  <url>
+    <loc>https://vierfarbkuli.de/videos/grimsmo-saga-mechanism-explained.mp4</loc>
+    <video:video>
+      <video:thumbnail_loc>https://vierfarbkuli.de/videos/grimsmo-sage-thumbnail.png</video:thumbnail_loc>
+      <video:title>Grimsmo Saga Machined Pen Mechanism Explanation</video:title>
+      <video:description>Grimsmo Saga Machined Pen Mechanism Explanation</video:description>
+      <video:content_loc>https://vierfarbkuli.de/videos/grimsmo-saga-mechanism-explained.mp4</video:content_loc>
+      <video:duration>68</video:duration>
+      <video:publication_date>2026-12-01T08:00:00+01:00</video:publication_date>
+    </video:video>
+  </url>
 </urlset>

@@ -124,6 +124,17 @@
     <loc>https://vierfarbkuli.de/wechseln.html</loc>
   </url>
   <url>
+    <loc>https://vierfarbkuli.de/videos/fend-fabrik-volles-video.mp4</loc>
+    <video:video>
+      <video:thumbnail_loc>https://vierfarbkuli.de/videos/fend-video-thumbnail.png</video:thumbnail_loc>
+      <video:title>Gebrüder Fend Mehrfarbstift-Herstellung</video:title>
+      <video:description>Volles Video zur Fabrik Gebrüder Fend 1955 Pforzheim. Herstellung von Mehrfarbstiften.</video:description>
+      <video:content_loc>https://vierfarbkuli.de/videos/fend-fabrik-volles-video.mp4</video:content_loc>
+      <video:duration>68</video:duration>
+      <video:publication_date>2026-12-01T08:00:00+01:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://vierfarbkuli.de/videos/fend-fabrik-1955-zusammenschnitt.mp4</loc>
     <video:video>
       <video:thumbnail_loc>https://vierfarbkuli.de/videos/fend-video-thumbnail.png</video:thumbnail_loc>
