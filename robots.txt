@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vierfarbkuli.de/sitemap.xml
